@@ -483,12 +483,12 @@ const DIALOGUES_BY_LANG = {
     { title: '6. At the Clinic', lines: [['I have had a headache since noon.', 'أعاني من صداع منذ الظهر.'], ['Drink plenty of water and rest today.', 'اشرب الكثير من الماء واسترح اليوم.']] }
   ],
   fr: [
-    { title: '1. Au café', lines: [['Bonjour ! Que souhaitez-vous boire ?', 'صباح الخير! ماذا تحب أن تشرب؟'], ['Un café et de l’eau, s’il vous plaît.', 'كوب قهوة وماء من فضلك.']] },
-    { title: '2. À l’aéroport', lines: [['Excusez-moi, où est la porte B4 ?', 'عذراً، أين البوابة B4؟'], ['Allez tout droit puis tournez à gauche.', 'سر للأمام ثم انعطف يساراً.']] },
+    { title: '1. Au café', lines: [['Bonjour ! Que souhaitez-vous boire ?', 'صباح الخير! ماذا تحب أن تشرب؟'], ['Un café et de l eau, s il vous plaît.', 'كوب قهوة وماء من فضلك.']] },
+    { title: '2. À l aéroport', lines: [['Excusez-moi, où est la porte B4 ?', 'عذراً، أين البوابة B4؟'], ['Allez tout droit puis tournez à gauche.', 'سر للأمام ثم انعطف يساراً.']] },
     { title: '3. Au marché', lines: [['Combien coûtent ces mangues ?', 'كم سعر هذه المانجو؟'], ['Elles coûtent deux mille francs le kilo.', 'سعرها ألفا فرنك للكيلوغرام.']] },
-    { title: '4. À l’université', lines: [['Êtes-vous prêt pour la présentation ?', 'هل أنت مستعد للعرض؟'], ['Oui, j’ai révisé mes notes ce matin.', 'نعم، راجعت ملاحظاتي هذا الصباح.']] },
-    { title: '5. À l’hôtel', lines: [['J’ai une réservation pour ce soir.', 'لدي حجز لهذه الليلة.'], ['Bienvenue. Voici la clé de votre chambre.', 'أهلاً بك. هذا مفتاح غرفتك.']] },
-    { title: '6. À la clinique', lines: [['J’ai mal à la tête depuis midi.', 'أعاني من صداع منذ الظهر.'], ['Buvez beaucoup d’eau et reposez-vous.', 'اشرب الكثير من الماء واسترح.']] }
+    { title: '4. À l université', lines: [['Êtes-vous prêt pour la présentation ?', 'هل أنت مستعد للعرض؟'], ['Oui, j ai révisé mes notes ce matin.', 'نعم، راجعت ملاحظاتي هذا الصباح.']] },
+    { title: '5. À l hôtel', lines: [['J ai une réservation pour ce soir.', 'لدي حجز لهذه الليلة.'], ['Bienvenue. Voici la clé de votre chambre.', 'أهلاً بك. هذا مفتاح غرفتك.']] },
+    { title: '6. À la clinique', lines: [['J ai mal à la tête depuis midi.', 'أعاني من صداع منذ الظهر.'], ['Buvez beaucoup d eau et reposez-vous.', 'اشرب الكثير من الماء واسترح.']] }
   ]
 };
 
@@ -501,11 +501,75 @@ const CULTURE_BY_LANG = {
   ],
   fr: [
     { title: 'Indépendance du Tchad', text: 'Le Tchad a obtenu son indépendance le 11 août 1960.', ar: 'نالت تشاد استقلالها الكامل في 11 أغسطس 1960.' },
-    { title: 'Superficie du Tchad', text: 'Le Tchad s’étend sur environ 1 284 000 km².', ar: 'تبلغ مساحة تشاد نحو 1,284,000 كيلومتر مربع.' },
-    { title: 'Hymne national', text: 'La Tchadienne célèbre l’unité, la dignité et la paix.', ar: 'النشيد الوطني التشادي يحتفي بالوحدة والكرامة والسلام.' },
-    { title: 'Hospitalité', text: 'L’accueil chaleureux et le thé font partie du quotidien.', ar: 'الترحيب الدافئ وتقديم الشاي جزء من الحياة اليومية.' }
+    { title: 'Superficie du Tchad', text: 'Le Tchad s étend sur environ 1 284 000 km².', ar: 'تبلغ مساحة تشاد نحو 1,284,000 كيلومتر مربع.' },
+    { title: 'Hymne national', text: 'La Tchadienne célèbre l unité, la dignité et la paix.', ar: 'النشيد الوطني التشادي يحتفي بالوحدة والكرامة والسلام.' },
+    { title: 'Hospitalité', text: 'L accueil chaleureux et le thé font partie du quotidien.', ar: 'الترحيب الدافئ وتقديم الشاي جزء من الحياة اليومية.' }
   ]
 };
+
+function makeStages(lang) {
+  const isFr = lang === 'fr';
+  return [
+    {
+      id: 'A1', code: 'A1',
+      title: isFr ? 'المرحلة الأولى — Français (A1)' : 'المرحلة الأولى — English (A1)',
+      color: '#002664',
+      desc: isFr ? 'قواعد أساسية، تعابير يومية، 6 حوارات عامة، وثقافة تشاد بالفرنسية.' : 'قواعد أساسية، تعابير يومية، 6 حوارات عامة، وثقافة تشاد بالإنجليزية.',
+      videoLessons: [{ tag: 'Grammar 1', rule: isFr ? 'Être & Avoir' : 'Verb to be', example: isFr ? 'Je suis prêt. Nous sommes ici.' : 'I am ready. We are here.', ar: isFr ? 'تصريف فعلي الكينونة والملكية في الحاضر.' : 'نستخدم am/is/are حسب الفاعل.' }],
+      phrases: isFr
+        ? [{ en: 'Bonjour ! Comment ça va ?', ar: 'مرحباً! كيف حالك؟' }, { en: 'J habite à N Djamena.', ar: 'أسكن في نجامينا.' }, { en: 'Où est la gare ?', ar: 'أين المحطة؟' }]
+        : [{ en: 'Hello! How are you?', ar: 'مرحباً! كيف حالك؟' }, { en: 'I live in N Djamena.', ar: 'أسكن في نجامينا.' }, { en: 'Where is the bus station?', ar: 'أين محطة الحافلات؟' }],
+      stories: [{ badge: 'A1', title: isFr ? 'Routine quotidienne' : 'Daily Routine', lines: [[isFr ? 'Le cours commence à neuf heures.' : 'The lesson starts at nine.', 'يبدأ الدرس في التاسعة.']] }]
+    },
+    {
+      id: 'A2', code: 'A2',
+      title: isFr ? 'المرحلة الثانية — Français (A2)' : 'المرحلة الثانية — English (A2)',
+      color: '#0284c7',
+      desc: isFr ? 'أدوات الربط والتسوق والسفر بالفرنسية.' : 'أدوات الربط والتسوق والسفر بالإنجليزية.',
+      videoLessons: [{ tag: 'Grammar 1', rule: isFr ? 'Mais & Cependant' : 'But & However', example: isFr ? 'Il a plu ; cependant, nous sommes sortis.' : 'It rained; however, we went out.', ar: 'ربط الأفكار المتقابلة.' }],
+      phrases: isFr
+        ? [{ en: 'Elle est fatiguée, mais elle continue.', ar: 'هي متعبة، لكنها تواصل.' }, { en: 'Combien coûte le total ?', ar: 'كم يبلغ المجموع؟' }]
+        : [{ en: 'She felt tired, but she did not quit.', ar: 'شعرت بالتعب، لكنها لم تستسلم.' }, { en: 'How much does this cost in total?', ar: 'كم يبلغ المجموع الكلي؟' }],
+      stories: [{ badge: 'A2', title: isFr ? 'Au marché' : 'At the Market', lines: [[isFr ? 'Cependant, le prix est juste.' : 'However, the price was fair.', 'ومع ذلك كان السعر مناسباً.']] }]
+    },
+    {
+      id: 'B1', code: 'B1',
+      title: isFr ? 'المرحلة الثالثة — Français (B1)' : 'المرحلة الثالثة — English (B1)',
+      color: '#16a34a',
+      desc: isFr ? 'التنازل والعمل الجماعي بالفرنسية.' : 'التنازل والعمل الجماعي بالإنجليزية.',
+      videoLessons: [{ tag: 'Grammar 1', rule: isFr ? 'Malgré + nom' : 'Despite + noun', example: isFr ? 'Malgré la chaleur, nous avançons.' : 'Despite the heat, we keep moving.', ar: 'التعبير عن الاستمرار رغم العوائق.' }],
+      phrases: [{ en: isFr ? 'Malgré les retards, l équipe a réussi.' : 'Despite delays, the team succeeded.', ar: 'رغم التأخير، نجح الفريق.' }],
+      stories: [{ badge: 'B1', title: isFr ? 'Travail d équipe' : 'Teamwork', lines: [[isFr ? 'Ils ont bâti un groupe solide.' : 'They built a strong team.', 'بنوا فريقاً قوياً.']] }]
+    },
+    {
+      id: 'B2', code: 'B2',
+      title: isFr ? 'المرحلة الرابعة — Français (B2)' : 'المرحلة الرابعة — English (B2)',
+      color: '#d99b00',
+      desc: isFr ? 'المبني للمجهول والقيادة بالفرنسية.' : 'المبني للمجهول والقيادة بالإنجليزية.',
+      videoLessons: [{ tag: 'Grammar 1', rule: isFr ? 'Voix passive' : 'Passive Voice', example: isFr ? 'Le rapport a été envoyé hier.' : 'The report was sent yesterday.', ar: 'التركيز على الحدث.' }],
+      phrases: [{ en: isFr ? 'Le projet a été lancé à l heure.' : 'The project was launched on time.', ar: 'أُطلق المشروع في موعده.' }],
+      stories: [{ badge: 'B2', title: isFr ? 'Leadership' : 'Leadership', lines: [[isFr ? 'Une vision claire guide l action.' : 'Clear vision guides action.', 'الرؤية الواضحة توجه العمل.']] }]
+    },
+    {
+      id: 'C1', code: 'C1',
+      title: isFr ? 'المرحلة الخامسة — Français (C1)' : 'المرحلة الخامسة — English (C1)',
+      color: '#7c3aed',
+      desc: isFr ? 'الصياغة الأكاديمية والخطابة بالفرنسية.' : 'الصياغة الأكاديمية والخطابة بالإنجليزية.',
+      videoLessons: [{ tag: 'Grammar 1', rule: isFr ? 'Nominalisation' : 'Nominalization', example: isFr ? 'L accès à l éducation renforce l avenir.' : 'Access to education strengthens the future.', ar: 'تحويل الأفعال إلى أسماء.' }],
+      phrases: [{ en: isFr ? 'La coopération soutient la stabilité.' : 'Cooperation supports stability.', ar: 'التعاون يدعم الاستقرار.' }],
+      stories: [{ badge: 'C1', title: isFr ? 'Discours public' : 'Public Speech', lines: [[isFr ? 'Le dialogue ouvre des horizons.' : 'Dialogue opens new horizons.', 'الحوار يفتح آفاقاً جديدة.']] }]
+    },
+    {
+      id: 'C2', code: 'C2',
+      title: isFr ? 'المرحلة السادسة — Français (C2)' : 'المرحلة السادسة — English (C2)',
+      color: '#C60C30',
+      desc: isFr ? 'البلاغة والإيجاز بالفرنسية.' : 'البلاغة والإيجاز بالإنجليزية.',
+      videoLessons: [{ tag: 'Grammar 1', rule: isFr ? 'Brièveté et éloquence' : 'Brevity & Eloquence', example: isFr ? 'La clarté est la force du discours.' : 'Clarity is the strength of speech.', ar: 'إيصال المعنى العميق بإيجاز.' }],
+      phrases: [{ en: isFr ? 'Cette remarque va à l essentiel.' : 'That remark goes to the heart of it.', ar: 'هذه الملاحظة تصيب جوهر الموضوع.' }],
+      stories: [{ badge: 'C2', title: isFr ? 'Éloquence' : 'Eloquence', lines: [[isFr ? 'La précision laisse une trace durable.' : 'Precision leaves a lasting mark.', 'الدقة تترك أثراً دائماً.']] }]
+    }
+  ];
+}
 
 const LANG_DATA = {
   en: {
@@ -519,38 +583,9 @@ const LANG_DATA = {
     rCtrl: [['ar','آر',['car','star']],['or','أُور',['fork','horse']],['er / ir / ur','إِرْ',['her','bird','turn']]],
     special: [['tion','شَن',['nation','station']],['ture','تْشَر',['picture','nature']]],
     silent: [['k','قبل n',['know','knife']],['w','قبل r',['write','wrong']],['b','بعد m',['climb','lamb']]],
-    notes: [
-      'حرف <strong>e</strong> في آخر الكلمة يكون صامتاً ويجعل المتحرك قبله طويلاً: <span class="words-row" style="display:inline-flex;"><button class="word-chip" onclick="speakWord(\'cap\')">cap</button><button class="word-chip" onclick="speakWord(\'cape\')">cape</button><button class="word-chip" onclick="speakWord(\'hope\')">hope</button></span>',
-      'حرف <strong>c</strong> يُنطق "س" قبل e, i, y مثل <button class="word-chip" onclick="speakWord(\'city\')">city</button> و"ك" في غير ذلك مثل <button class="word-chip" onclick="speakWord(\'cat\')">cat</button>.'
-    ],
-    baseWords: [
-      ['accept','يقبل'],['account','حساب'],['act','يتصرف'],['action','فعل'],['arrive','يصل'],['ask','يسأل'],['begin','يبدأ'],['believe','يؤمن'],['book','كتاب'],['build','يبني'],
-      ['buy','يشتري'],['call','ينادي'],['change','يغير'],['choose','يختار'],['city','مدينة'],['clean','ينظف'],['close','يغلق'],['come','يأتي'],['country','بلد'],['create','ينشئ'],
-      ['culture','ثقافة'],['day','يوم'],['decide','يقرر'],['deliver','يسلم'],['describe','يصف'],['develop','يطور'],['discover','يكتشف'],['discuss','يناقش'],['door','باب'],['draw','يرسم'],
-      ['drink','يشرب'],['drive','يقود'],['eat','يأكل'],['education','تعليم'],['encourage','يشجع'],['end','نهاية'],['enjoy','يستمتع'],['enter','يدخل'],['explain','يشرح'],['family','عائلة'],
-      ['feel','يشعر'],['find','يجد'],['finish','ينهِي'],['follow','يتبع'],['forget','ينسى'],['friend','صديق'],['future','مستقبل'],['get','يحصل'],['give','يعطي'],['go','يذهب'],
-      ['government','حكومة'],['grow','ينمو'],['happen','يحدث'],['hear','يسمع'],['help','يساعد'],['history','تاريخ'],['hold','يمسك'],['hope','أمل'],['house','بيت'],['imagine','يتخيل'],
-      ['improve','يحسن'],['include','يشمل'],['increase','يزيد'],['inform','يبلغ'],['invite','يدعو'],['join','ينضم'],['keep','يحفظ'],['know','يعرف'],['language','لغة'],['learn','يتعلم'],
-      ['leave','يغادر'],['lend','يقرض'],['let','يسمح'],['life','حياة'],['light','ضوء'],['listen','يستمع'],['live','يعيش'],['look','ينظر'],['lose','يفقد'],['love','حب'],
-      ['make','يصنع'],['man','رجل'],['manage','يدير'],['mark','علامة'],['mean','يعني'],['meet','يلتقي'],['money','مال'],['morning','صباح'],['move','يتحرك'],['name','اسم'],
-      ['nation','أمة'],['need','يحتاج'],['offer','يعرض'],['open','يفتح'],['order','يطلب'],['organize','ينظم'],['pay','يدفع'],['peace','سلام'],['people','ناس'],['plan','يخطط'],
-      ['play','يلعب'],['point','نقطة'],['prepare','يعد'],['prevent','يمنع'],['produce','ينتج'],['promise','يوعد'],['protect','يحمي'],['provide','يوفر'],['publish','ينشر'],['pull','يسحب'],
-      ['push','يدفع'],['put','يضع'],['question','سؤال'],['reach','يصل إلى'],['read','يقرأ'],['receive','يستلم'],['recognize','يتعرف'],['record','يسجل'],['reduce','يقلل'],['refuse','يرفض'],
-      ['remember','يتذكر'],['remove','يزيل'],['repair','يصلح'],['repeat','يكرر'],['replace','يستبدل'],['reply','يرد'],['report','تقرير'],['request','يطلب'],['research','بحث'],['return','يعود'],
-      ['review','يراجع'],['rise','يرتفع'],['run','يركض'],['save','يحفظ'],['say','يقول'],['school','مدرسة'],['science','علم'],['search','يبحث'],['see','يرى'],['sell','يبيع'],
-      ['send','يرسل'],['serve','يخدم'],['share','يشارك'],['show','يعرض'],['sign','يوقع'],['sit','يجلس'],['sleep','ينام'],['speak','يتحدث'],['spend','ينفق'],['start','يبدأ'],
-      ['stay','يبقى'],['stop','يتوقف'],['story','قصة'],['student','طالب'],['study','يدرس'],['suggest','يقترح'],['support','يدعم'],['take','يأخذ'],['talk','يتكلم'],['teach','يعلم'],
-      ['teacher','معلم'],['tell','يخبر'],['test','اختبار'],['think','يفكر'],['time','وقت'],['travel','يسافر'],['try','يحاول'],['turn','يدور'],['understand','يفهم'],['use','يستخدم'],
-      ['visit','يزور'],['wait','ينتظر'],['walk','يمشي'],['want','يريد'],['watch','يشاهد'],['water','ماء'],['win','يفوز'],['work','يعمل'],['world','عالم'],['write','يكتب']
-    ],
-    stages: [
-      { id:'A1', code:'A1', title:'المرحلة الأولى (المبتدئ A1)', color:'#002664', desc:'قواعد، تعابير يومية، 6 حوارات عامة، ومواضيع ثقافية تشادية مترجمة.', videoLessons:[{tag:'Grammar 1',rule:'Verb to be (am / is / are)',example:'I am ready. The city is calm. We are here.',ar:'نستخدم am مع I، وis مع المفرد، وare مع الجمع.'}], phrases:[{en:'Hello! How are you?',ar:'مرحباً! كيف حالك؟'},{en:'I live in N’Djamena.',ar:'أسكن في نجامينا.'},{en:'Where is the bus station?',ar:'أين محطة الحافلات؟'}], stories:[{badge:'A1',title:'Daily Routine',lines:[['The lesson starts at nine.','يبدأ الدرس في التاسعة.']]}] },
-      { id:'A2', code:'A2', title:'المرحلة الثانية (الأساسي A2)', color:'#0284c7', desc:'أدوات الربط، تعابير التسوق والسفر، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'Contrast connectors: but & however',example:'It rained; however, we visited the market.',ar:'نستخدم however لربط فكرتين متضادتين.'}], phrases:[{en:'She felt tired, but she did not quit.',ar:'شعرت بالتعب، لكنها لم تستسلم.'},{en:'How much does this cost in total?',ar:'كم يبلغ المجموع الكلي لهذا؟'}], stories:[{badge:'A2',title:'At the Market',lines:[['However, the price was fair.','ومع ذلك كان السعر مناسباً.']]}] },
-      { id:'B1', code:'B1', title:'المرحلة الثالثة (المتوسط B1)', color:'#16a34a', desc:'التنازل، تعابير العمل، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'Concession with Despite',example:'Despite these delays, we finished.',ar:'تُعبّر despite عن الاستمرار رغم العوائق.'}], phrases:[{en:'Despite the heat, they kept working.',ar:'رغم الحرارة، واصلوا العمل.'}], stories:[{badge:'B1',title:'Teamwork',lines:[['They built a strong team.','بنوا فريقاً قوياً.']]}] },
-      { id:'B2', code:'B2', title:'المرحلة الرابعة (فوق المتوسط B2)', color:'#d99b00', desc:'المبني للمجهول، القيادة، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'Passive Voice',example:'The report was submitted yesterday.',ar:'نركّز على الحدث أكثر من الفاعل.'}], phrases:[{en:'The initiative was launched on time.',ar:'أُطلقت المبادرة في موعدها.'}], stories:[{badge:'B2',title:'Leadership',lines:[['Clear vision guides action.','الرؤية الواضحة توجه العمل.']]}] },
-      { id:'C1', code:'C1', title:'المرحلة الخامسة (المتقدم C1)', color:'#7c3aed', desc:'التكثيف الاسمي، الخطابة، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'Nominalization',example:'Eradicating poverty through education.',ar:'تحويل الأفعال إلى أسماء لإضفاء رصانة أكاديمية.'}], phrases:[{en:'Education is the key to sustainable growth.',ar:'التعليم مفتاح النمو المستدام.'}], stories:[{badge:'C1',title:'Public Speech',lines:[['Cooperation strengthens stability.','التعاون يعزز الاستقرار.']]}] },
-      { id:'C2', code:'C2', title:'المرحلة السادسة (الإتقان C2)', color:'#C60C30', desc:'البلاغة، الإيجاز، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'Brevity & Persuasion',example:'Brevity is the sharpest edge of persuasion.',ar:'إيصال المعنى العميق بأقل عدد من الكلمات.'}], phrases:[{en:'That remark cuts to the heart of the matter.',ar:'هذه الملاحظة تصيب جوهر الموضوع.'}], stories:[{badge:'C2',title:'Eloquence',lines:[['Precision leaves a lasting mark.','الدقة تترك أثراً دائماً.']]}] }
-    ]
+    notes: ['حرف <strong>e</strong> في آخر الكلمة يكون صامتاً ويجعل المتحرك قبله طويلاً.', 'حرف <strong>c</strong> يُنطق "س" قبل e, i, y و"ك" في غير ذلك.'],
+    baseWords: [['book','كتاب'],['city','مدينة'],['learn','يتعلم'],['school','مدرسة'],['teacher','معلم'],['water','ماء'],['work','يعمل'],['write','يكتب']],
+    stages: makeStages('en')
   },
   fr: {
     code: 'fr-FR',
@@ -563,63 +598,9 @@ const LANG_DATA = {
     rCtrl: [['an / en','آنْ',['france','enfant']],['on','أُونْ',['bonjour','maison']],['in / ain','أنْ',['matin','pain']]],
     special: [['tion','سيون',['nation','station']],['eux','أُ',['heureux','mieux']]],
     silent: [['h','صامت في البداية',['hôtel','homme']],['s / t / x','غالباً صامت في النهاية',['grand','temps','prix']]],
-    notes: [
-      'الهمزة على <strong>é</strong> تُنطق «إيه» مغلقة مثل <button class="word-chip" onclick="speakWord(\'école\')">école</button>، و<strong>è / ê</strong> مفتوحة مثل <button class="word-chip" onclick="speakWord(\'père\')">père</button>.',
-      'حرف <strong>ç</strong> يُنطق «س» دائماً مثل <button class="word-chip" onclick="speakWord(\'français\')">français</button>.'
-    ],
-    baseWords: [
-      ['accepter','يقبل'],['acheter','يشتري'],['aider','يساعد'],['aimer','يحب'],['ajouter','يضيف'],['aller','يذهب'],['ami','صديق'],['année','سنة'],['annoncer','يعلن'],['appeler','ينادي'],
-      ['apporter','يحضر'],['apprendre','يتعلم'],['arbre','شجرة'],['argent','مال'],['arriver','يصل'],['attendre','ينتظر'],['avion','طائرة'],['avoir','يملك'],['bagage','أمتعة'],['banque','بنك'],
-      ['bateau','قارب'],['besoin','حاجة'],['bibliothèque','مكتبة'],['billet','تذكرة'],['bonjour','مرحباً'],['bonsoir','مساء الخير'],['bouche','فم'],['boulangerie','مخبز'],['bras','ذراع'],['bureau','مكتب'],
-      ['café','قهوة'],['camion','شاحنة'],['carte','بطاقة'],['changer','يغير'],['chanter','يغني'],['chapeau','قبعة'],['chaise','كرسي'],['chemin','طريق'],['chercher','يبحث'],['cheval','حصان'],
-      ['choisir','يختار'],['classe','صف'],['clé','مفتاح'],['cœur','قلب'],['commencer','يبدأ'],['comprendre','يفهم'],['compter','يحسب'],['conduire','يقود'],['construire','يبني'],['continuer','يستمر'],
-      ['conversation','محادثة'],['copier','ينسخ'],['corriger','يصحح'],['coucher','ينام'],['courage','شجاعة'],['courir','يركض'],['coûter','يكلف'],['créer','ينشئ'],['cuisine','مطبخ'],['culture','ثقافة'],
-      ['danger','خطر'],['décider','يقرر'],['demander','يسأل'],['départ','مغادرة'],['descendre','ينزل'],['désirer','يرغب'],['dessiner','يرسم'],['détester','يكره'],['devoir','واجب'],['dire','يقول'],
-      ['discuter','يناقش'],['donner','يعطي'],['dormir','ينام'],['eau','ماء'],['échange','تبادل'],['école','مدرسة'],['écouter','يستمع'],['écrire','يكتب'],['effort','جهد'],['église','كنيسة'],
-      ['élève','تلميذ'],['embrasser','يعانق'],['employer','يوظف'],['encourager','يشجع'],['enfant','طفل'],['enfin','أخيراً'],['entrer','يدخل'],['envoyer','يرسل'],['équipe','فريق'],['espérer','يأمل'],
-      ['essayer','يحاول'],['état','دولة'],['étudiant','طالب'],['étudier','يدرس'],['examen','امتحان'],['exemple','مثال'],['exercice','تمرين'],['expliquer','يشرح'],['famille','عائلة'],['femme','امرأة'],
-      ['fenêtre','نافذة'],['fermer','يغلق'],['fête','عيد'],['feu','نار'],['fille','بنت'],['film','فيلم'],['finir','ينهِي'],['fleur','زهرة'],['forêt','غابة'],['former','يشكل'],
-      ['français','فرنسي'],['frère','أخ'],['fruit','فاكهة'],['futur','مستقبل'],['gagner','يربح'],['garçon','ولد'],['garde','حراسة'],['gare','محطة'],['gâteau','كعكة'],['gens','ناس'],
-      ['goûter','يتذوق'],['grandir','يكبر'],['guerre','حرب'],['habiter','يسكن'],['heure','ساعة'],['histoire','تاريخ'],['homme','رجل'],['hôpital','مستشفى'],['hôtel','فندق'],['idée','فكرة'],
-      ['image','صورة'],['importer','يستورد'],['informer','يبلغ'],['installer','يركب'],['intéresser','يهم'],['inviter','يدعو'],['jardin','حديقة'],['jouer','يلعب'],['journal','صحيفة'],['journée','نهار'],
-      ['juge','قاضٍ'],['justice','عدالة'],['kilomètre','كيلومتر'],['lampe','مصباح'],['langue','لغة'],['laver','يغسل'],['lecteur','قارئ'],['leçon','درس'],['lettre','رسالة'],['lever','يرفع'],
-      ['liberté','حرية'],['lieu','مكان'],['lire','يقرأ'],['liste','قائمة'],['livre','كتاب'],['loi','قانون'],['lumière','نور'],['magasin','متجر'],['main','يد'],['maison','بيت'],
-      ['maître','أستاذ'],['maladie','مرض'],['manger','يأكل'],['marché','سوق'],['marcher','يمشي'],['mariage','زواج'],['matin','صباح'],['médecin','طبيب'],['mémoire','ذاكرة'],['mer','بحر'],
-      ['merci','شكراً'],['mère','أم'],['message','رسالة'],['métier','مهنة'],['mettre','يضع'],['minute','دقيقة'],['monde','عالم'],['montagne','جبل'],['monter','يصعد'],['montrer','يظهر'],
-      ['mort','موت'],['moteur','محرك'],['mot','كلمة'],['mouvement','حركة'],['musée','متحف'],['musique','موسيقى'],['naissance','ولادة'],['nation','أمة'],['nature','طبيعة'],['nettoyer','ينظف'],
-      ['neige','ثلج'],['niveau','مستوى'],['nom','اسم'],['nombre','عدد'],['noter','يدون'],['nourriture','طعام'],['nuage','سحابة'],['nuit','ليل'],['objet','شيء'],['obliger','يلزم'],
-      ['observer','يراقب'],['obtenir','يحصل'],['occasion','فرصة'],['occupation','مهنة'],['occuper','يشغل'],['œil','عين'],['offre','عرض'],['offrir','يقدم'],['oiseau','طائر'],['ombre','ظل'],
-      ['opération','عملية'],['opinion','رأي'],['orage','عاصفة'],['ordre','نظام'],['organiser','ينظم'],['origine','أصل'],['outil','أداة'],['ouvrir','يفتح'],['paix','سلام'],['pain','خبز'],
-      ['parent','والد'],['parler','يتحدث'],['partager','يشارك'],['partir','يغادر'],['passage','ممر'],['passer','يمر'],['passion','شغف'],['patient','مريض'],['payer','يدفع'],['pays','بلد'],
-      ['peau','جلد'],['pêche','صيد'],['peine','جهد'],['pensée','فكرة'],['penser','يفكر'],['perdre','يفقد'],['père','أب'],['période','فترة'],['permettre','يسمح'],['personne','شخص'],
-      ['petit','صغير'],['peuple','شعب'],['peur','خوف'],['photo','صورة'],['phrase','جملة'],['pièce','غرفة'],['pierre','حجر'],['place','مكان'],['placer','يضع'],['plainte','شكوى'],
-      ['plan','خطة'],['plante','نبات'],['plat','طبق'],['pluie','مطر'],['plupart','معظم'],['poème','قصيدة'],['point','نقطة'],['poisson','سمك'],['police','شرطة'],['politique','سياسة'],
-      ['pont','جسر'],['porte','باب'],['porter','يحمل'],['poser','يضع'],['position','موقع'],['possible','ممكن'],['poste','بريد'],['pouvoir','قدرة'],['pratique','ممارسة'],['préférer','يفضل'],
-      ['premier','أول'],['prendre','يأخذ'],['préparer','يعد'],['présent','حاضر'],['présenter','يقدم'],['président','رئيس'],['presse','صحافة'],['prêter','يقرض'],['prévenir','ينبه'],['prévoir','يتوقع'],
-      ['prier','يصلي'],['prince','أمير'],['prix','سعر'],['problème','مشكلة'],['procès','محاكمة'],['prochain','قادم'],['produire','ينتج'],['produit','منتج'],['professeur','أستاذ'],['projet','مشروع'],
-      ['promesse','وعد'],['promettre','يوعد'],['prononcer','ينطق'],['proposer','يقترح'],['protéger','يحمي'],['prouver','يثبت'],['public','جمهور'],['publier','ينشر'],['punir','يعاقب'],['quartier','حي'],
-      ['question','سؤال'],['quitter','يترك'],['racine','جذر'],['raconter','يحكي'],['raison','سبب'],['ranger','يرتب'],['rapide','سريع'],['rapport','تقرير'],['rappeler','يذكر'],['recevoir','يستلم'],
-      ['recette','وصفة'],['récolte','حصاد'],['récompense','مكافأة'],['reconnaître','يتعرف'],['réduire','يقلل'],['réfléchir','يفكر'],['refuser','يرفض'],['regarder','ينظر'],['région','منطقة'],['règle','قاعدة'],
-      ['relation','علاقة'],['remarquer','يلاحظ'],['remercier','يشكر'],['remettre','يسلم'],['remplacer','يستبدل'],['rencontrer','يلتقي'],['rendre','يرد'],['réparation','إصلاح'],['réparer','يصلح'],['répéter','يكرر'],
-      ['répondre','يجيب'],['réponse','إجابة'],['repos','راحة'],['reposer','يريح'],['représenter','يمثل'],['réseau','شبكة'],['réserver','يحجز'],['résultat','نتيجة'],['retenir','يحتفظ'],['retour','عودة'],
-      ['retourner','يعود'],['réunion','اجتماع'],['réussir','ينجح'],['rêve','حلم'],['réveiller','يوقظ'],['révéler','يكشف'],['revenir','يرجع'],['révision','مراجعة'],['réviser','يراجع'],['révolution','ثورة'],
-      ['riche','غني'],['rideau','ستارة'],['rire','يضحك'],['risque','خطر'],['rivière','نهر'],['robe','فستان'],['roi','ملك'],['rôle','دور'],['roman','رواية'],['rouge','أحمر'],
-      ['route','طريق'],['rue','شارع'],['sable','رمل'],['sac','حقيبة'],['saison','فصل'],['salaire','راتب'],['salle','قاعة'],['salut','تحية'],['santé','صحة'],['sauver','ينقذ'],
-      ['savoir','يعرف'],['scène','مشهد'],['science','علم'],['sécurité','أمان'],['semaine','أسبوع'],['sens','معنى'],['sentiment','شعور'],['séparer','يفصل'],['service','خدمة'],['seul','وحيد'],
-      ['signe','إشارة'],['signer','يوقع'],['silence','صمت'],['simple','بسيط'],['situation','وضع'],['société','مجتمع'],['sœur','أخت'],['soldat','جندي'],['soleil','شمس'],['solution','حل'],
-      ['sommeil','نوم'],['sommet','قمة'],['son','صوت'],['sortie','خروج'],['sortir','يخرج'],['souffrir','يتألم'],['souhait','أمنية'],['souhaiter','يتمنى'],['source','مصدر'],['souvenir','ذكرى'],
-      ['sport','رياضة'],['station','محطة'],['structure','بنية'],['studio','استوديو'],['succès','نجاح'],['sucre','سكر'],['sud','جنوب'],['suivre','يتبع'],['sujet','موضوع'],['surface','سطح'],
-      ['surprise','مفاجأة'],['système','نظام'],['table','طاولة'],['tâche','مهمة'],['taille','حجم'],['talent','موهبة'],['tapis','سجادة'],['taux','نسبة'],['taxi','سيارة أجرة'],['technique','تقنية'],
-      ['témoin','شاهد'],['température','حرارة'],['temps','وقت'],['tendresse','حنان'],['tenir','يمسك'],['tentative','محاولة'],['terme','مصطلح'],['terrain','أرض'],['terre','أرض'],['texte','نص'],
-      ['thé','شاي'],['théâtre','مسرح'],['thème','موضوع'],['titre','عنوان'],['toile','قماش'],['toit','سقف'],['tomber','يسقط'],['touche','لمسة'],['toucher','يلمس'],['tour','برج'],
-      ['tourisme','سياحة'],['tourner','يدير'],['trace','أثر'],['tradition','تقليد'],['traduction','ترجمة'],['traduire','يترجم'],['trafic','مرور'],['train','قطار'],['traiter','يعالج'],['trajet','مسار'],
-      ['transport','نقل'],['travail','عمل'],['travailler','يعمل'],['trésor','كنز'],['tribunal','محكمة'],['tromper','يخدع'],['trouver','يجد'],['union','اتحاد'],['unité','وحدة'],['université','جامعة'],
-      ['urgence','طوارئ'],['usage','استعمال'],['usine','مصنع'],['utiliser','يستخدم'],['vacances','عطلة'],['valeur','قيمة'],['vallée','وادٍ'],['valoir','يساوي'],['variété','تنوع'],['véhicule','مركبة'],
-      ['vendeur','بائع'],['vendre','يبيع'],['vengeance','انتقام'],['venir','يأتي'],['vent','رياح'],['vente','بيع'],['vérité','حقيقة'],['verre','كوب'],['vers','نحو'],['version','نسخة'],
-      ['vêtement','ملابس'],['viande','لحم'],['victoire','نصر'],['vidéo','فيديو'],['vie','حياة'],['vieillard','شيخ'],['village','قرية'],['ville','مدينة'],['vin','عنب'],['visage','وجه'],
-      ['visite','زيارة'],['visiter','يزور'],['vitesse','سرعة'],['vivre','يعيش'],['vocabulaire','مفردات'],['voeu','أمنية'],['voie','مسار'],['voile','شراع'],['voir','يرى'],['voisin','جار'],
-      ['voiture','سيارة'],['voix','صوت'],['vol','رحلة'],['voler','يطير'],['volonté','إرادة'],['vote','تصويت'],['voter','يصوت'],['voyage','رحلة'],['voyager','يسافر'],['vue','منظر']
-    ]
+    notes: ['الهمزة على <strong>é</strong> تُنطق «إيه» مغلقة مثل école.', 'حرف <strong>ç</strong> يُنطق «س» دائماً مثل français.'],
+    baseWords: [['bonjour','مرحباً'],['école','مدرسة'],['livre','كتاب'],['maison','بيت'],['merci','شكراً'],['parler','يتحدث'],['ville','مدينة'],['voyage','رحلة']],
+    stages: makeStages('fr')
   }
 };
 
@@ -661,7 +642,6 @@ async function loadExternalDictIfAvailable(lang) {
 }
 
 const PASS_THRESHOLD = 0.8, MAX_HEARTS = 5;
-
 let currentLang = 'en';
 try {
   const savedLang = localStorage.getItem('labarkoh_lang');
@@ -715,9 +695,11 @@ function setLanguage(lang){
   $('lang-fr').classList.toggle('active', currentLang==='fr');
   selectedAlpha = 'ALL';
   stopDictQuiz();
-  try { renderPhonics(); } catch (_) {}
-  try { initAlphaBar(); renderDictionary(); loadExternalDictIfAvailable(currentLang); } catch (_) {}
-  try { updateStats(); } catch (_) {}
+  renderPhonics();
+  initAlphaBar();
+  renderDictionary();
+  loadExternalDictIfAvailable(currentLang);
+  updateStats();
   renderHome();
   if(!$('stage-view').classList.contains('view-hidden') && currentStage) openStage(currentStage.id);
 }
