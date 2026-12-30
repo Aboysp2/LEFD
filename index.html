@@ -292,11 +292,9 @@
   <circle cx="130" cy="130" r="121" fill="none" stroke="url(#gold-ring)" stroke-width="10"/>
   <circle cx="130" cy="130" r="88" fill="url(#navy-core)" stroke="url(#gold-ring)" stroke-width="7"/>
   <circle cx="130" cy="130" r="79" fill="none" stroke="rgba(254,203,0,0.48)" stroke-width="2"/>
-  <!-- قبعة التخرج الذهبية -->
   <polygon points="130,68 92,89 130,110 168,89" fill="#FECB00"/>
   <path d="M108,101 L108,117 Q130,127 152,117 L152,101 L130,112 Z" fill="#FECB00"/>
   <line x1="164" y1="91" x2="164" y2="128" stroke="#FECB00" stroke-width="5" stroke-linecap="round"/>
-  <!-- القوس الأبيض مع نص لاباركوه للغات بخط أزرق -->
   <path d="M62,158 Q130,124 198,158 L194,188 Q130,162 66,188 Z" fill="#ffffff" stroke="#002664" stroke-width="2"/>
   <text x="130" y="168" text-anchor="middle" fill="#002664" font-family="Cairo, sans-serif" font-weight="900" font-size="22">لاباركوه للغات</text>
 </svg>
@@ -458,10 +456,7 @@ function createLogoElement(altText='شعار لاباركوه للغات'){
   img.alt = altText;
   img.onerror = () => {
     const uri = getEmbeddedEmblemDataUri();
-    if(uri && img.src !== uri){
-      img.src = uri;
-      return;
-    }
+    if(uri && img.src !== uri){ img.src = uri; return; }
     const tpl = document.getElementById('emblem-svg');
     if(!tpl || !img.parentElement) return;
     const s = tpl.cloneNode(true);
@@ -631,9 +626,10 @@ const LANG_DATA = {
 function buildCleanLexicon(entries) {
   const seen = new Set();
   const list = [];
-  for (const [w, ar] of entries) {
-    const word = String(w || '').trim();
-    const meaning = String(ar || '').trim();
+  for (const item of (entries || [])) {
+    if (!Array.isArray(item)) continue;
+    const word = String(item[0] || '').trim();
+    const meaning = String(item[1] || '').trim();
     if (!word || !meaning) continue;
     const key = word.toLowerCase();
     if (seen.has(key)) continue;
@@ -666,53 +662,68 @@ async function loadExternalDictIfAvailable(lang) {
 
 const PASS_THRESHOLD = 0.8, MAX_HEARTS = 5;
 
-let currentLang = localStorage.getItem('labarkoh_lang') || 'en';
-let stateByLang = JSON.parse(localStorage.getItem('labarkoh_duo_langs_v1') || 'null') || {
+let currentLang = 'en';
+try {
+  const savedLang = localStorage.getItem('labarkoh_lang');
+  if (savedLang === 'en' || savedLang === 'fr') currentLang = savedLang;
+} catch (_) {}
+
+let stateByLang = {
   en: { xp:0, completed:[], streak:1, hearts:MAX_HEARTS, unlockAll:false },
   fr: { xp:0, completed:[], streak:1, hearts:MAX_HEARTS, unlockAll:false }
 };
+try {
+  const raw = JSON.parse(localStorage.getItem('labarkoh_duo_langs_v1') || 'null');
+  if (raw && raw.en && raw.fr) stateByLang = raw;
+} catch (_) {}
+
 let currentFilter='all', phonicsOpen=false, dictOpen=false, currentStage=null;
 let selectedAlpha='ALL', dictQuizCount=25, dictQuizItems=[], dictQuizIdx=0, dictQuizScore=0, dictQuizAnswered=false, dictQuizTimer=null;
 let fcIdx=0, fcFlipped=false, quizItems=[], quizIdx=0, quizScore=0, quizAnswered=false, quizNextTimer=null;
 let videoLessonIdx=0, videoRate=1.0, cachedVoices=[];
 
 const $ = id => document.getElementById(id);
-const st = () => stateByLang[currentLang];
-const meta = () => LANG_DATA[currentLang];
+const st = () => stateByLang[currentLang] || stateByLang.en;
+const meta = () => LANG_DATA[currentLang] || LANG_DATA.en;
 const mix = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];} return a; };
 
-function saveState(){ localStorage.setItem('labarkoh_duo_langs_v1', JSON.stringify(stateByLang)); updateStats(); }
-function loadVoices(){ if('speechSynthesis' in window) cachedVoices = window.speechSynthesis.getVoices() || []; }
+function saveState(){
+  try { localStorage.setItem('labarkoh_duo_langs_v1', JSON.stringify(stateByLang)); } catch (_) {}
+  updateStats();
+}
+function loadVoices(){
+  try { if('speechSynthesis' in window) cachedVoices = window.speechSynthesis.getVoices() || []; } catch (_) {}
+}
 function speak(text, rate=0.88){
   if(!('speechSynthesis' in window)) return;
-  try{ window.speechSynthesis.cancel(); }catch(_){}
-  const u = new SpeechSynthesisUtterance(text);
-  const v = cachedVoices.find(x => x.lang.toLowerCase().startsWith(currentLang));
-  if(v) u.voice = v;
-  u.lang = meta().code;
-  u.rate = rate;
-  window.speechSynthesis.speak(u);
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = cachedVoices.find(x => x.lang && x.lang.toLowerCase().startsWith(currentLang));
+    if(v) u.voice = v;
+    u.lang = meta().code;
+    u.rate = rate;
+    window.speechSynthesis.speak(u);
+  }catch(_){}
 }
 function speakWord(w){ speak(w, 0.84); }
 
 function setLanguage(lang){
-  currentLang = lang;
-  localStorage.setItem('labarkoh_lang', lang);
-  $('lang-en').classList.toggle('active', lang==='en');
-  $('lang-fr').classList.toggle('active', lang==='fr');
+  currentLang = (lang === 'fr') ? 'fr' : 'en';
+  try { localStorage.setItem('labarkoh_lang', currentLang); } catch (_) {}
+  $('lang-en').classList.toggle('active', currentLang==='en');
+  $('lang-fr').classList.toggle('active', currentLang==='fr');
   selectedAlpha = 'ALL';
   stopDictQuiz();
-  renderPhonics();
-  initAlphaBar();
-  renderDictionary();
-  loadExternalDictIfAvailable(lang);
-  updateStats();
+  try { renderPhonics(); } catch (_) {}
+  try { initAlphaBar(); renderDictionary(); loadExternalDictIfAvailable(currentLang); } catch (_) {}
+  try { updateStats(); } catch (_) {}
   renderHome();
   if(!$('stage-view').classList.contains('view-hidden') && currentStage) openStage(currentStage.id);
 }
 
 function updateStats(){
-  const s = st();
+  const s = st(), stages = meta().stages;
   $('stat-done').textContent = s.completed.length;
   $('stat-xp').textContent = s.xp;
   $('stat-streak').textContent = s.streak;
@@ -721,8 +732,8 @@ function updateStats(){
   $('progress-pct').textContent = pct + '%';
   $('progress-fill').style.width = pct + '%';
   $('unlock-toggle-btn').textContent = s.unlockAll ? '🔒 تفعيل المسار المقفل' : '🔓 فتح كل المراحل للمراجعة';
-  const nextIdx = meta().stages.findIndex(x => !s.completed.includes(x.id));
-  const next = meta().stages[nextIdx === -1 ? 0 : nextIdx];
+  const nextIdx = stages.findIndex(x => !s.completed.includes(x.id));
+  const next = stages[nextIdx === -1 ? 0 : nextIdx];
   $('mastery-badge').textContent = s.completed.length === 6 ? '🏆 أتقنت جميع المراحل!' : `المستوى الحالي: ${next.code}`;
 }
 
@@ -747,7 +758,7 @@ function initAlphaBar(){
 }
 function selectAlpha(ch){ selectedAlpha = ch; initAlphaBar(); renderDictionary(); }
 function renderDictionary(){
-  const dict = DICTS[currentLang];
+  const dict = DICTS[currentLang] || [];
   $('dict-title').textContent = meta().dictTitle;
   const q = ($('dict-search')?.value || '').trim().toLowerCase();
   const list = dict.filter(([w,ar],i) => (selectedAlpha==='ALL'||w[0].toUpperCase()===selectedAlpha) && (!q||w.toLowerCase().includes(q)||ar.includes(q)||String(i+1)===q));
@@ -762,7 +773,7 @@ function selectDictCount(c){ dictQuizCount=c; document.querySelectorAll('.count-
 function stopDictQuiz(){ clearTimeout(dictQuizTimer); $('dict-quiz-stage').innerHTML=''; }
 function startDictQuiz(){
   clearTimeout(dictQuizTimer);
-  const dict = DICTS[currentLang];
+  const dict = DICTS[currentLang] || [];
   const pool = mix(dict);
   const target = dictQuizCount==='all' ? pool : pool.slice(0, Math.min(Number(dictQuizCount), pool.length));
   dictQuizItems = target.map(([w,ar]) => ({ w, ar, opts:mix([ar,...mix(dict.filter(x=>x[1]!==ar).map(x=>x[1])).slice(0,3)]) }));
@@ -818,9 +829,13 @@ function renderHome(){
   $('continue-btn').textContent = `${s.completed.length?'تابع':'ابدأ'} المستوى ${next.code} (${meta().label})`;
   const box = $('stages-container');
   if((phonicsOpen||dictOpen)&&!q){ box.innerHTML=''; return; }
-  const dialogues = DIALOGUES_BY_LANG[currentLang];
-  const culture = CULTURE_BY_LANG[currentLang];
-  const list = stages.map((stItem,idx)=>({stItem,idx})).filter(({stItem}) => (currentFilter==='all'||stItem.id===currentFilter) && (!q||JSON.stringify(stItem).toLowerCase().includes(q)));
+  const dialogues = DIALOGUES_BY_LANG[currentLang] || DIALOGUES_BY_LANG.en;
+  const culture = CULTURE_BY_LANG[currentLang] || CULTURE_BY_LANG.en;
+  const list = stages.map((stItem,idx)=>({stItem,idx})).filter(({stItem}) => {
+    const matchFilter = currentFilter==='all' || stItem.id===currentFilter;
+    const matchSearch = !q || `${stItem.id} ${stItem.title} ${stItem.desc}`.toLowerCase().includes(q);
+    return matchFilter && matchSearch;
+  });
   box.innerHTML = list.map(({stItem,idx})=>{
     const done=s.completed.includes(stItem.id), unlocked=isStageUnlocked(idx), isCurrent=!done&&unlocked&&idx===nextIdx;
     return `<div class="stage-card ${done?'completed':''} ${isCurrent?'current':''} ${!unlocked?'locked':''}" style="--c:${stItem.color}" onclick="${unlocked?`openStage('${stItem.id}')`:`alert('أتقن المرحلة السابقة بنسبة 80% أو فعّل فتح كل المراحل.')`}">
@@ -837,8 +852,8 @@ function switchTab(tab){ stopAllAudio(); document.querySelectorAll('.tab-btn').f
 
 function renderOverview(){
   const l = currentStage.videoLessons[videoLessonIdx] || currentStage.videoLessons[0];
-  const dialogues = DIALOGUES_BY_LANG[currentLang];
-  const culture = CULTURE_BY_LANG[currentLang];
+  const dialogues = DIALOGUES_BY_LANG[currentLang] || DIALOGUES_BY_LANG.en;
+  const culture = CULTURE_BY_LANG[currentLang] || CULTURE_BY_LANG.en;
   $('stage-content').innerHTML = `
     <div class="video-studio">
       <div class="video-stage">
