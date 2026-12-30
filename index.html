@@ -40,7 +40,7 @@
     height: 5px;
     background: linear-gradient(to left, #002664 33%, #FECB00 33% 66%, #C60C30 66%);
   }
-  .en { font-family: 'Poppins', sans-serif; direction: ltr; unicode-bidi: embed; }
+  .l2 { font-family: 'Poppins', sans-serif; direction: ltr; unicode-bidi: embed; }
   button:focus-visible, input:focus-visible, .stage-card:focus-visible, .letter-tile:focus-visible, .quiz-opt:focus-visible {
     outline: 3px solid #d99b00;
     outline-offset: 3px;
@@ -213,7 +213,6 @@
   .dialogues-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
   .dialogue-box { background: #f8fafc; border: 1.5px solid var(--border); border-radius: 18px; padding: 16px; }
   .dialogue-line { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-top: 8px; }
-  .speaker-badge { display: inline-block; font-family: 'Poppins', sans-serif; font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px; background: #fef9c3; color: #854d0e; margin-left: 6px; }
 
   .culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
   .culture-card { background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
@@ -275,20 +274,14 @@
 </style>
 </head>
 <body>
-<!-- شعار وأيقونة لاباركوه للغات بألوان تشاد المحيطة -->
 <svg id="emblem-svg" viewBox="0 0 260 260" style="display:none" aria-hidden="true">
   <defs>
-    <clipPath id="emblem-clip">
-      <circle cx="130" cy="130" r="122"/>
-    </clipPath>
+    <clipPath id="emblem-clip"><circle cx="130" cy="130" r="122"/></clipPath>
     <linearGradient id="gold-ring" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#fff099"/>
-      <stop offset="50%" stop-color="#d49b00"/>
-      <stop offset="100%" stop-color="#fce055"/>
+      <stop offset="0%" stop-color="#fff099"/><stop offset="50%" stop-color="#d49b00"/><stop offset="100%" stop-color="#fce055"/>
     </linearGradient>
     <radialGradient id="navy-core" cx="50%" cy="40%" r="60%">
-      <stop offset="0%" stop-color="#143b7d"/>
-      <stop offset="100%" stop-color="#06193b"/>
+      <stop offset="0%" stop-color="#143b7d"/><stop offset="100%" stop-color="#06193b"/>
     </radialGradient>
   </defs>
   <g clip-path="url(#emblem-clip)">
@@ -477,21 +470,39 @@ function mountEmblem(){
   b.appendChild(createLogoElement());
 }
 
-const SHARED_DIALOGUES = [
-  { title: '1. At the Café / Au café', lines: [['Amin', 'Good morning! / Bonjour!', 'صباح الخير! ماذا تحب أن تشرب؟'], ['Sara', 'A cup of coffee, please. / Un café, svp.', 'كوب قهوة من فضلك.']] },
-  { title: '2. At the Airport / À l’aéroport', lines: [['Adam', 'Where is gate B4? / Où est la porte B4 ?', 'أين البوابة B4؟'], ['Staff', 'Go straight and turn left. / Tout droit puis à gauche.', 'سر للأمام ثم انعطف يساراً.']] },
-  { title: '3. At the Market / Au marché', lines: [['Mary', 'How much is this? / Combien ça coûte ?', 'كم سعر هذا؟'], ['Vendor', 'Two thousand francs. / Deux mille francs.', 'ألفا فرنك.']] },
-  { title: '4. At the University / À l’université', lines: [['Youssef', 'Ready for the presentation? / Prêt pour l’exposé ?', 'هل أنت مستعد للعرض؟'], ['Huda', 'Yes, I practiced. / Oui, j’ai révisé.', 'نعم، راجعت ملاحظاتي.']] },
-  { title: '5. At the Hotel / À l’hôtel', lines: [['Tariq', 'I have a reservation. / J’ai une réservation.', 'لدي حجز.'], ['Reception', 'Welcome to N’Djamena. / Bienvenue à N’Djaména.', 'أهلاً بك في نجامينا.']] },
-  { title: '6. At the Clinic / À la clinique', lines: [['Salem', 'I have a headache. / J’ai mal à la tête.', 'أعاني من صداع.'], ['Doctor', 'Drink water and rest. / Buvez de l’eau et reposez-vous.', 'اشرب الماء واسترح.']] }
-];
+const DIALOGUES_BY_LANG = {
+  en: [
+    { title: '1. At the Café', lines: [['Good morning! What would you like to drink?', 'صباح الخير! ماذا تحب أن تشرب؟'], ['A cup of coffee and water, please.', 'كوب قهوة وماء من فضلك.']] },
+    { title: '2. At the Airport', lines: [['Excuse me, where is gate B4?', 'عذراً، أين البوابة B4؟'], ['Go straight and turn left after security.', 'سر للأمام ثم انعطف يساراً بعد التفتيش.']] },
+    { title: '3. At the Market', lines: [['How much are these mangoes?', 'كم سعر هذه المانجو؟'], ['They are two thousand francs per kilo.', 'سعرها ألفا فرنك للكيلوغرام.']] },
+    { title: '4. At the University', lines: [['Are you ready for the presentation?', 'هل أنت مستعد للعرض؟'], ['Yes, I practiced my notes this morning.', 'نعم، راجعت ملاحظاتي هذا الصباح.']] },
+    { title: '5. At the Hotel', lines: [['I have a reservation for tonight.', 'لدي حجز لهذه الليلة.'], ['Welcome. Here is your room key.', 'أهلاً بك. هذا مفتاح غرفتك.']] },
+    { title: '6. At the Clinic', lines: [['I have had a headache since noon.', 'أعاني من صداع منذ الظهر.'], ['Drink plenty of water and rest today.', 'اشرب الكثير من الماء واسترح اليوم.']] }
+  ],
+  fr: [
+    { title: '1. Au café', lines: [['Bonjour ! Que souhaitez-vous boire ?', 'صباح الخير! ماذا تحب أن تشرب؟'], ['Un café et de l’eau, s’il vous plaît.', 'كوب قهوة وماء من فضلك.']] },
+    { title: '2. À l’aéroport', lines: [['Excusez-moi, où est la porte B4 ?', 'عذراً، أين البوابة B4؟'], ['Allez tout droit puis tournez à gauche.', 'سر للأمام ثم انعطف يساراً.']] },
+    { title: '3. Au marché', lines: [['Combien coûtent ces mangues ?', 'كم سعر هذه المانجو؟'], ['Elles coûtent deux mille francs le kilo.', 'سعرها ألفا فرنك للكيلوغرام.']] },
+    { title: '4. À l’université', lines: [['Êtes-vous prêt pour la présentation ?', 'هل أنت مستعد للعرض؟'], ['Oui, j’ai révisé mes notes ce matin.', 'نعم، راجعت ملاحظاتي هذا الصباح.']] },
+    { title: '5. À l’hôtel', lines: [['J’ai une réservation pour ce soir.', 'لدي حجز لهذه الليلة.'], ['Bienvenue. Voici la clé de votre chambre.', 'أهلاً بك. هذا مفتاح غرفتك.']] },
+    { title: '6. À la clinique', lines: [['J’ai mal à la tête depuis midi.', 'أعاني من صداع منذ الظهر.'], ['Buvez beaucoup d’eau et reposez-vous.', 'اشرب الكثير من الماء واسترح.']] }
+  ]
+};
 
-const SHARED_CULTURE = [
-  { title: 'Independence of Chad', en: 'Chad gained full independence from France on August 11, 1960.', ar: 'نالت تشاد استقلالها الكامل عن فرنسا في 11 أغسطس 1960.' },
-  { title: 'Area of Chad', en: 'Chad covers about 1,284,000 square kilometers.', ar: 'تبلغ مساحة تشاد نحو 1,284,000 كيلومتر مربع.' },
-  { title: 'National Anthem — La Tchadienne', en: 'La Tchadienne calls on Chadians to rise in unity and dignity.', ar: 'النشيد الوطني «التشادية» يدعو أبناء تشاد إلى الوحدة والكرامة.' },
-  { title: 'Languages & Hospitality', en: 'Arabic and French are Chad’s official languages.', ar: 'العربية والفرنسية لغتان رسميتان في تشاد.' }
-];
+const CULTURE_BY_LANG = {
+  en: [
+    { title: 'Independence of Chad', text: 'Chad gained full independence on August 11, 1960.', ar: 'نالت تشاد استقلالها الكامل في 11 أغسطس 1960.' },
+    { title: 'Area of Chad', text: 'Chad covers about 1,284,000 square kilometers.', ar: 'تبلغ مساحة تشاد نحو 1,284,000 كيلومتر مربع.' },
+    { title: 'National Anthem', text: 'La Tchadienne celebrates unity, dignity, and peace.', ar: 'النشيد الوطني التشادي يحتفي بالوحدة والكرامة والسلام.' },
+    { title: 'Hospitality', text: 'Warm greetings and tea service are part of daily life.', ar: 'الترحيب الدافئ وتقديم الشاي جزء من الحياة اليومية.' }
+  ],
+  fr: [
+    { title: 'Indépendance du Tchad', text: 'Le Tchad a obtenu son indépendance le 11 août 1960.', ar: 'نالت تشاد استقلالها الكامل في 11 أغسطس 1960.' },
+    { title: 'Superficie du Tchad', text: 'Le Tchad s’étend sur environ 1 284 000 km².', ar: 'تبلغ مساحة تشاد نحو 1,284,000 كيلومتر مربع.' },
+    { title: 'Hymne national', text: 'La Tchadienne célèbre l’unité, la dignité et la paix.', ar: 'النشيد الوطني التشادي يحتفي بالوحدة والكرامة والسلام.' },
+    { title: 'Hospitalité', text: 'L’accueil chaleureux et le thé font partie du quotidien.', ar: 'الترحيب الدافئ وتقديم الشاي جزء من الحياة اليومية.' }
+  ]
+};
 
 const LANG_DATA = {
   en: {
@@ -516,12 +527,12 @@ const LANG_DATA = {
       ['nation','أمة'],['peace','سلام'],['people','ناس'],['school','مدرسة'],['science','علم'],['student','طالب'],['teacher','معلم'],['time','وقت'],['water','ماء'],['world','عالم']
     ],
     stages: [
-      { id:'A1', code:'A1', title:'المرحلة الأولى (المبتدئ A1)', color:'#002664', desc:'قواعد، تعابير يومية، 6 حوارات عامة، ومواضيع ثقافية تشادية مترجمة.', videoLessons:[{tag:'Grammar 1',rule:'الضمائر الشخصية مع فعل الكون (am / is / are)',example:'I am Adam. He is from Chad. We are ready.',ar:'نستخدم am مع I، وis مع المفرد، وare مع الجمع.'}], phrases:[{en:'Hello! How are you?',ar:'مرحباً! كيف حالك؟'},{en:'My name is Adam and I am from Chad.',ar:'اسمي آدم وأنا من تشاد.'},{en:'Where is the bus station?',ar:'أين محطة الحافلات؟'}], stories:[{badge:'A1',title:'Thomas Edison',lines:[['Thomas Edison was a famous inventor.','كان توماس إديسون مخترعاً مشهوراً.']]}] },
-      { id:'A2', code:'A2', title:'المرحلة الثانية (الأساسي A2)', color:'#0284c7', desc:'أدوات الربط، تعابير التسوق والسفر، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'أدوات التضاد: but و however',example:'It rained; however, we visited the market.',ar:'نستخدم however لربط فكرتين متضادتين.'}], phrases:[{en:'She felt sad, but she did not quit.',ar:'شعرت بالحزن، لكنها لم تستسلم.'},{en:'How much does this cost in total?',ar:'كم يبلغ المجموع الكلي لهذا؟'}], stories:[{badge:'A2',title:'J. K. Rowling',lines:[['However, Rowling loved writing stories.','ومع ذلك أحبت رولينغ الكتابة.']]}] },
-      { id:'B1', code:'B1', title:'المرحلة الثالثة (المتوسط B1)', color:'#16a34a', desc:'التنازل، تعابير العمل، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'التنازل بـ Despite',example:'Despite these failures, he kept going.',ar:'تُعبّر despite عن الاستمرار رغم العوائق.'}], phrases:[{en:'Despite these painful failures, he kept going.',ar:'رغم هذه الإخفاقات المؤلمة، واصل طريقه.'}], stories:[{badge:'B1',title:'Walt Disney',lines:[['He built a global entertainment empire.','بنى إمبراطورية ترفيهية.']]}] },
-      { id:'B2', code:'B2', title:'المرحلة الرابعة (فوق المتوسط B2)', color:'#d99b00', desc:'المبني للمجهول، القيادة، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'المبني للمجهول (Passive Voice)',example:'The report was submitted yesterday.',ar:'نركّز على الحدث أكثر من الفاعل.'}], phrases:[{en:'He spearheaded the creation of a new era.',ar:'قاد ابتكار حقبة جديدة.'}], stories:[{badge:'B2',title:'Steve Jobs',lines:[['He spearheaded the iPhone.','قاد ابتكار الآيفون.']]}] },
-      { id:'C1', code:'C1', title:'المرحلة الخامسة (المتقدم C1)', color:'#7c3aed', desc:'التكثيف الاسمي، الخطابة، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'التكثيف الاسمي (Nominalization)',example:'Eradicating poverty through education.',ar:'تحويل الأفعال إلى أسماء لإضفاء رصانة أكاديمية.'}], phrases:[{en:'Education is the key to eradicating poverty.',ar:'التعليم مفتاح القضاء على الفقر.'}], stories:[{badge:'C1',title:'Shakira Speech',lines:[['We are working towards eradicating poverty.','نعمل على القضاء على الفقر.']]}] },
-      { id:'C2', code:'C2', title:'المرحلة السادسة (الإتقان C2)', color:'#C60C30', desc:'البلاغة، الإيجاز، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'التوازي البلاغي والإيجاز',example:'Brevity is the sharpest edge of persuasion.',ar:'إيصال المعنى العميق بأقل عدد من الكلمات.'}], phrases:[{en:'That remark cuts to the heart of the matter.',ar:'هذه الملاحظة تصيب جوهر الموضوع.'}], stories:[{badge:'C2',title:'Midnight Dialogue',lines:[['Shared pauses held more meaning than rebuttal.','حملت الوقفات معنى أكبر من الرد.']]}] }
+      { id:'A1', code:'A1', title:'المرحلة الأولى (المبتدئ A1)', color:'#002664', desc:'قواعد، تعابير يومية، 6 حوارات عامة، ومواضيع ثقافية تشادية مترجمة.', videoLessons:[{tag:'Grammar 1',rule:'Verb to be (am / is / are)',example:'I am ready. The city is calm. We are here.',ar:'نستخدم am مع I، وis مع المفرد، وare مع الجمع.'}], phrases:[{en:'Hello! How are you?',ar:'مرحباً! كيف حالك؟'},{en:'I live in N’Djamena.',ar:'أسكن في نجامينا.'},{en:'Where is the bus station?',ar:'أين محطة الحافلات؟'}], stories:[{badge:'A1',title:'Daily Routine',lines:[['The lesson starts at nine.','يبدأ الدرس في التاسعة.']]}] },
+      { id:'A2', code:'A2', title:'المرحلة الثانية (الأساسي A2)', color:'#0284c7', desc:'أدوات الربط، تعابير التسوق والسفر، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'Contrast connectors: but & however',example:'It rained; however, we visited the market.',ar:'نستخدم however لربط فكرتين متضادتين.'}], phrases:[{en:'She felt tired, but she did not quit.',ar:'شعرت بالتعب، لكنها لم تستسلم.'},{en:'How much does this cost in total?',ar:'كم يبلغ المجموع الكلي لهذا؟'}], stories:[{badge:'A2',title:'At the Market',lines:[['However, the price was fair.','ومع ذلك كان السعر مناسباً.']]}] },
+      { id:'B1', code:'B1', title:'المرحلة الثالثة (المتوسط B1)', color:'#16a34a', desc:'التنازل، تعابير العمل، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'Concession with Despite',example:'Despite these delays, we finished.',ar:'تُعبّر despite عن الاستمرار رغم العوائق.'}], phrases:[{en:'Despite the heat, they kept working.',ar:'رغم الحرارة، واصلوا العمل.'}], stories:[{badge:'B1',title:'Teamwork',lines:[['They built a strong team.','بنوا فريقاً قوياً.']]}] },
+      { id:'B2', code:'B2', title:'المرحلة الرابعة (فوق المتوسط B2)', color:'#d99b00', desc:'المبني للمجهول، القيادة، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'Passive Voice',example:'The report was submitted yesterday.',ar:'نركّز على الحدث أكثر من الفاعل.'}], phrases:[{en:'The initiative was launched on time.',ar:'أُطلقت المبادرة في موعدها.'}], stories:[{badge:'B2',title:'Leadership',lines:[['Clear vision guides action.','الرؤية الواضحة توجه العمل.']]}] },
+      { id:'C1', code:'C1', title:'المرحلة الخامسة (المتقدم C1)', color:'#7c3aed', desc:'التكثيف الاسمي، الخطابة، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'Nominalization',example:'Eradicating poverty through education.',ar:'تحويل الأفعال إلى أسماء لإضفاء رصانة أكاديمية.'}], phrases:[{en:'Education is the key to sustainable growth.',ar:'التعليم مفتاح النمو المستدام.'}], stories:[{badge:'C1',title:'Public Speech',lines:[['Cooperation strengthens stability.','التعاون يعزز الاستقرار.']]}] },
+      { id:'C2', code:'C2', title:'المرحلة السادسة (الإتقان C2)', color:'#C60C30', desc:'البلاغة، الإيجاز، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'Brevity & Persuasion',example:'Brevity is the sharpest edge of persuasion.',ar:'إيصال المعنى العميق بأقل عدد من الكلمات.'}], phrases:[{en:'That remark cuts to the heart of the matter.',ar:'هذه الملاحظة تصيب جوهر الموضوع.'}], stories:[{badge:'C2',title:'Eloquence',lines:[['Precision leaves a lasting mark.','الدقة تترك أثراً دائماً.']]}] }
     ]
   },
   fr: {
@@ -546,12 +557,12 @@ const LANG_DATA = {
       ['étudiant','طالب'],['exemple','مثال'],['famille','عائلة'],['femme','امرأة'],['français','فرنسي'],['frère','أخ'],['futur','مستقبل'],['gare','محطة'],['grand','كبير'],['histoire','تاريخ']
     ],
     stages: [
-      { id:'A1', code:'A1', title:'المرحلة الأولى (المبتدئ A1)', color:'#002664', desc:'قواعد، تعابير يومية، 6 حوارات عامة، ومواضيع ثقافية تشادية مترجمة.', videoLessons:[{tag:'Grammaire 1',rule:'Être et Avoir au présent',example:'Je suis Adam. Je viens du Tchad.',ar:'نستخدم être للتعريف والحالة، وavoir للملكية والعمر.'}], phrases:[{en:'Bonjour ! Comment ça va ?',ar:'مرحباً! كيف حالك؟'},{en:'Je m’appelle Adam et j’habite à N’Djaména.',ar:'اسمي آدم وأسكن في نجامينا.'},{en:'Merci beaucoup pour votre aide.',ar:'شكراً جزيلاً لمساعدتك.'}], stories:[{badge:'A1',title:'À N’Djaména',lines:[['Bonjour, je m’appelle Adam.','مرحباً، اسمي آدم.']]}] },
-      { id:'A2', code:'A2', title:'المرحلة الثانية (الأساسي A2)', color:'#0284c7', desc:'أدوات الربط، تعابير التسوق والسفر، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammaire 1',rule:'Connecteurs : mais et pourtant',example:'Il a plu, pourtant nous sommes sortis.',ar:'نستخدم pourtant لبيان الاستمرار رغم العائق.'}], phrases:[{en:'Combien coûte ce livre, s’il vous plaît ?',ar:'كم سعر هذا الكتاب من فضلك؟'},{en:'Je voudrais un café et de l’eau.',ar:'أريد قهوة وماء.'}], stories:[{badge:'A2',title:'Au marché',lines:[['Ce livre est très utile.','هذا الكتاب مفيد جداً.']]}] },
-      { id:'B1', code:'B1', title:'المرحلة الثالثة (المتوسط B1)', color:'#16a34a', desc:'التنازل، تعابير العمل، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammaire 1',rule:'La concession avec Malgré',example:'Malgré les difficultés, il continue.',ar:'تُستخدم malgré قبل الاسم للدلالة على التحدي.'}], phrases:[{en:'Malgré les obstacles, nous avançons.',ar:'رغم العقبات، نحن نتقدم.'}], stories:[{badge:'B1',title:'Le travail d’équipe',lines:[['Nous réussissons ensemble.','ننجح معاً.']]}] },
-      { id:'B2', code:'B2', title:'المرحلة الرابعة (فوق المتوسط B2)', color:'#d99b00', desc:'المبني للمجهول، القيادة، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammaire 1',rule:'La voix passive',example:'Le rapport a été publié hier.',ar:'التركيز على الفعل والنتيجة.'}], phrases:[{en:'Ce projet a transformé la région.',ar:'غيّر هذا المشروع المنطقة.'}], stories:[{badge:'B2',title:'L’innovation',lines:[['L’éducation ouvre l’avenir.','التعليم يفتح المستقبل.']]}] },
-      { id:'C1', code:'C1', title:'المرحلة الخامسة (المتقدم C1)', color:'#7c3aed', desc:'التكثيف الاسمي، الخطابة، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammaire 1',rule:'Expression soutenue',example:'L’éducation demeure le levier du progrès.',ar:'التعليم يظل رافعة التقدم.'}], phrases:[{en:'La coopération renforce la paix durable.',ar:'التعاون يعزز السلام المستدام.'}], stories:[{badge:'C1',title:'Discours',lines:[['La paix exige la solidarité.','السلام يتطلب التضامن.']]}] },
-      { id:'C2', code:'C2', title:'المرحلة السادسة (الإتقان C2)', color:'#C60C30', desc:'البلاغة، الإيجاز، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammaire 1',rule:'Concision et éloquence',example:'La brièveté est l’âme de la persuasion.',ar:'الإيجاز جوهر الإقناع.'}], phrases:[{en:'Cette remarque résume l’essentiel.',ar:'هذه الملاحظة تلخص الجوهر.'}], stories:[{badge:'C2',title:'Éloquence',lines:[['Les mots justes marquent les esprits.','الكلمات الدقيقة تبقى في الأذهان.']]}] }
+      { id:'A1', code:'A1', title:'المرحلة الأولى (المبتدئ A1)', color:'#002664', desc:'قواعد، تعابير يومية، 6 حوارات عامة، ومواضيع ثقافية تشادية مترجمة.', videoLessons:[{tag:'Grammaire 1',rule:'Être et Avoir au présent',example:'Je suis prêt. La ville est calme. Nous sommes ici.',ar:'نستخدم être للتعريف والحالة، وavoir للملكية والعمر.'}], phrases:[{en:'Bonjour ! Comment ça va ?',ar:'مرحباً! كيف حالك؟'},{en:'J’habite à N’Djaména.',ar:'أسكن في نجامينا.'},{en:'Où est la gare routière ?',ar:'أين محطة الحافلات؟'}], stories:[{badge:'A1',title:'Routine quotidienne',lines:[['Le cours commence à neuf heures.','يبدأ الدرس في التاسعة.']]}] },
+      { id:'A2', code:'A2', title:'المرحلة الثانية (الأساسي A2)', color:'#0284c7', desc:'أدوات الربط، تعابير التسوق والسفر، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'Connecteurs : mais et pourtant',example:'Il a plu, pourtant nous sommes sortis.',ar:'نستخدم pourtant لبيان الاستمرار رغم العائق.'}], phrases:[{en:'Elle était fatiguée, mais elle n’a pas abandonné.',ar:'كانت متعبة، لكنها لم تستسلم.'},{en:'Combien coûte ce livre au total ?',ar:'كم يبلغ المجموع الكلي لهذا الكتاب؟'}], stories:[{badge:'A2',title:'Au marché',lines:[['Pourtant, le prix était juste.','ومع ذلك كان السعر مناسباً.']]}] },
+      { id:'B1', code:'B1', title:'المرحلة الثالثة (المتوسط B1)', color:'#16a34a', desc:'التنازل، تعابير العمل، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'La concession avec Malgré',example:'Malgré les retards, nous avons terminé.',ar:'تُستخدم malgré قبل الاسم للدلالة على التحدي.'}], phrases:[{en:'Malgré la chaleur, ils ont continué.',ar:'رغم الحرارة، واصلوا العمل.'}], stories:[{badge:'B1',title:'Travail d’équipe',lines:[['Ils ont formé une équipe solide.','بنوا فريقاً قوياً.']]}] },
+      { id:'B2', code:'B2', title:'المرحلة الرابعة (فوق المتوسط B2)', color:'#d99b00', desc:'المبني للمجهول، القيادة، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'La voix passive',example:'Le rapport a été publié hier.',ar:'نركّز على الحدث أكثر من الفاعل.'}], phrases:[{en:'L’initiative a été lancée à temps.',ar:'أُطلقت المبادرة في موعدها.'}], stories:[{badge:'B2',title:'Leadership',lines:[['Une vision claire guide l’action.','الرؤية الواضحة توجه العمل.']]}] },
+      { id:'C1', code:'C1', title:'المرحلة الخامسة (المتقدم C1)', color:'#7c3aed', desc:'التكثيف الاسمي، الخطابة، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'Expression soutenue',example:'L’éducation demeure le levier du progrès.',ar:'التعليم يظل رافعة التقدم.'}], phrases:[{en:'L’éducation est la clé d’une croissance durable.',ar:'التعليم مفتاح النمو المستدام.'}], stories:[{badge:'C1',title:'Discours public',lines:[['La coopération renforce la stabilité.','التعاون يعزز الاستقرار.']]}] },
+      { id:'C2', code:'C2', title:'المرحلة السادسة (الإتقان C2)', color:'#C60C30', desc:'البلاغة، الإيجاز، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'Concision et éloquence',example:'La brièveté est l’âme de la persuasion.',ar:'الإيجاز جوهر الإقناع.'}], phrases:[{en:'Cette remarque résume l’essentiel.',ar:'هذه الملاحظة تلخص الجوهر.'}], stories:[{badge:'C2',title:'Éloquence',lines:[['La précision laisse une trace durable.','الدقة تترك أثراً دائماً.']]}] }
     ]
   }
 };
@@ -687,7 +698,7 @@ function renderDictQuizQuestion(){
     return;
   }
   const it = dictQuizItems[dictQuizIdx], pct = Math.round((dictQuizIdx/dictQuizItems.length)*100);
-  stage.innerHTML = `<div class="quiz-box" style="margin:0;"><div class="quiz-progress"><div class="quiz-progress-fill" style="width:${pct}%"></div></div><div style="font-size:24px;font-weight:900;margin-bottom:12px;" class="en">${it.w} <button class="line-audio-btn" onclick="speakWord('${it.w.replace(/'/g,"\\'")}')">🔊</button></div>${it.opts.map(o=>`<button class="quiz-opt" data-ok="${o===it.ar}" onclick="answerDictQuiz(this,${o===it.ar})">${o}</button>`).join('')}<div id="dict-quiz-fb"></div></div>`;
+  stage.innerHTML = `<div class="quiz-box" style="margin:0;"><div class="quiz-progress"><div class="quiz-progress-fill" style="width:${pct}%"></div></div><div style="font-size:24px;font-weight:900;margin-bottom:12px;" class="l2">${it.w} <button class="line-audio-btn" onclick="speakWord('${it.w.replace(/'/g,"\\'")}')">🔊</button></div>${it.opts.map(o=>`<button class="quiz-opt" data-ok="${o===it.ar}" onclick="answerDictQuiz(this,${o===it.ar})">${o}</button>`).join('')}<div id="dict-quiz-fb"></div></div>`;
 }
 function answerDictQuiz(btn, ok){
   if(dictQuizAnswered)return; dictQuizAnswered=true;
@@ -727,13 +738,15 @@ function renderHome(){
   $('continue-btn').textContent = `${s.completed.length?'تابع':'ابدأ'} المستوى ${next.code} (${meta().label})`;
   const box = $('stages-container');
   if((phonicsOpen||dictOpen)&&!q){ box.innerHTML=''; return; }
+  const dialogues = DIALOGUES_BY_LANG[currentLang];
+  const culture = CULTURE_BY_LANG[currentLang];
   const list = stages.map((stItem,idx)=>({stItem,idx})).filter(({stItem}) => (currentFilter==='all'||stItem.id===currentFilter) && (!q||JSON.stringify(stItem).toLowerCase().includes(q)));
   box.innerHTML = list.map(({stItem,idx})=>{
     const done=s.completed.includes(stItem.id), unlocked=isStageUnlocked(idx), isCurrent=!done&&unlocked&&idx===nextIdx;
     return `<div class="stage-card ${done?'completed':''} ${isCurrent?'current':''} ${!unlocked?'locked':''}" style="--c:${stItem.color}" onclick="${unlocked?`openStage('${stItem.id}')`:`alert('أتقن المرحلة السابقة بنسبة 80% أو فعّل فتح كل المراحل.')`}">
       <div class="stage-top"><span class="stage-code">${stItem.code}</span><span class="stage-status ${done?'done':(unlocked?'active':'lock')}">${done?'✅ متقن':(isCurrent?'⚡ الحالية':(unlocked?'متاح':'🔒 مقفل'))}</span></div>
       <h3>${stItem.title}</h3><p>${stItem.desc}</p>
-      <div class="stage-meta"><span>💬 ${SHARED_DIALOGUES.length} حوارات • 🌍 ${SHARED_CULTURE.length} ثقافة</span><span>🧠 امتحان منوّع</span></div>
+      <div class="stage-meta"><span>💬 ${dialogues.length} حوارات • 🌍 ${culture.length} ثقافة</span><span>🧠 امتحان منوّع</span></div>
     </div>`;
   }).join('') || '<div class="empty">لا توجد نتائج مطابقة.</div>';
 }
@@ -744,6 +757,8 @@ function switchTab(tab){ stopAllAudio(); document.querySelectorAll('.tab-btn').f
 
 function renderOverview(){
   const l = currentStage.videoLessons[videoLessonIdx] || currentStage.videoLessons[0];
+  const dialogues = DIALOGUES_BY_LANG[currentLang];
+  const culture = CULTURE_BY_LANG[currentLang];
   $('stage-content').innerHTML = `
     <div class="video-studio">
       <div class="video-stage">
@@ -762,26 +777,26 @@ function renderOverview(){
       ${currentStage.phrases.map(p=>`<div class="phrase-card"><div><div class="phrase-en">${p.en}</div><div class="phrase-ar">${p.ar}</div></div><button class="audio-btn" onclick="speak('${p.en.replace(/'/g,"\\'")}',0.88)">🔊</button></div>`).join('')}
     </div>
     <div class="section-card">
-      <div class="section-title">💬 حوارات عامة (${SHARED_DIALOGUES.length})</div>
-      <div class="dialogues-grid">${SHARED_DIALOGUES.map(d=>`<div class="dialogue-box"><strong class="en">${d.title}</strong>${d.lines.map(([w,en,ar])=>`<div class="dialogue-line"><div><span class="speaker-badge">${w}</span><span class="en" style="font-weight:700;color:var(--chad-blue);">${en}</span><div style="font-size:13px;color:var(--muted);">${ar}</div></div><button class="line-audio-btn" onclick="speak('${en.split('/')[0].trim().replace(/'/g,"\\'")}',0.88)">🔊</button></div>`).join('')}</div>`).join('')}</div>
+      <div class="section-title">💬 حوارات عامة (${dialogues.length})</div>
+      <div class="dialogues-grid">${dialogues.map(d=>`<div class="dialogue-box"><strong class="l2">${d.title}</strong>${d.lines.map(([line,ar])=>`<div class="dialogue-line"><div><div class="l2" style="font-weight:700;color:var(--chad-blue);">${line}</div><div style="font-size:13px;color:var(--muted);">${ar}</div></div><button class="line-audio-btn" onclick="speak('${line.replace(/'/g,"\\'")}',0.88)">🔊</button></div>`).join('')}</div>`).join('')}</div>
     </div>
     <div class="section-card">
       <div class="section-title">🌍 مواضيع ثقافية تشادية مترجمة</div>
-      <div class="culture-grid">${SHARED_CULTURE.map(c=>`<div class="culture-card"><div class="culture-head"><h4 class="en">${c.title}</h4><button class="line-audio-btn" onclick="speak('${c.en.replace(/'/g,"\\'")}',0.88)">🔊</button></div><div class="culture-en">${c.en}</div><p class="culture-ar">${c.ar}</p></div>`).join('')}</div>
+      <div class="culture-grid">${culture.map(c=>`<div class="culture-card"><div class="culture-head"><h4 class="l2">${c.title}</h4><button class="line-audio-btn" onclick="speak('${c.text.replace(/'/g,"\\'")}',0.88)">🔊</button></div><div class="culture-en">${c.text}</div><p class="culture-ar">${c.ar}</p></div>`).join('')}</div>
     </div>`;
   const box = $('instructor-avatar'); if(box){ box.innerHTML=''; box.appendChild(createLogoElement()); }
 }
 
 function renderStories(){
-  $('stage-content').innerHTML = (currentStage.stories||[]).map(stItem=>`<div class="story-card"><div class="story-top-bar"><div><span class="story-badge">${stItem.badge}</span><h4 class="en">${stItem.title}</h4></div></div><div class="shadow-rows">${stItem.lines.map(([en,ar],i)=>`<div class="shadow-row"><div class="shadow-en">${i+1}. ${en}</div><button class="line-audio-btn" onclick="speak('${en.replace(/'/g,"\\'")}',0.88)">🔊</button><div class="shadow-ar">${ar}</div></div>`).join('')}</div></div>`).join('');
+  $('stage-content').innerHTML = (currentStage.stories||[]).map(stItem=>`<div class="story-card"><div class="story-top-bar"><div><span class="story-badge">${stItem.badge}</span><h4 class="l2">${stItem.title}</h4></div></div><div class="shadow-rows">${stItem.lines.map(([line,ar],i)=>`<div class="shadow-row"><div class="shadow-en">${i+1}. ${line}</div><button class="line-audio-btn" onclick="speak('${line.replace(/'/g,"\\'")}',0.88)">🔊</button><div class="shadow-ar">${ar}</div></div>`).join('')}</div></div>`).join('');
 }
 function renderFlash(){
   const p = currentStage.phrases[fcIdx];
-  $('stage-content').innerHTML = `<div class="flashcard-wrap"><div class="flashcard" onclick="fcFlipped=!fcFlipped;renderFlash();"><div style="font-size:22px;font-weight:800;" class="${fcFlipped?'':'en'}">${fcFlipped?p.ar:p.en}</div></div><div style="display:flex;justify-content:center;gap:12px;margin-top:14px;"><button class="btn btn-back" onclick="fcIdx=(fcIdx-1+currentStage.phrases.length)%currentStage.phrases.length;fcFlipped=false;renderFlash();">→ السابق</button><button class="btn btn-primary" onclick="fcIdx=(fcIdx+1)%currentStage.phrases.length;fcFlipped=false;renderFlash();">التالي ←</button></div></div>`;
+  $('stage-content').innerHTML = `<div class="flashcard-wrap"><div class="flashcard" onclick="fcFlipped=!fcFlipped;renderFlash();"><div style="font-size:22px;font-weight:800;" class="${fcFlipped?'':'l2'}">${fcFlipped?p.ar:p.en}</div></div><div style="display:flex;justify-content:center;gap:12px;margin-top:14px;"><button class="btn btn-back" onclick="fcIdx=(fcIdx-1+currentStage.phrases.length)%currentStage.phrases.length;fcFlipped=false;renderFlash();">→ السابق</button><button class="btn btn-primary" onclick="fcIdx=(fcIdx+1)%currentStage.phrases.length;fcFlipped=false;renderFlash();">التالي ←</button></div></div>`;
 }
 function initQuiz(){
   const s = st(); if(s.hearts<=0) s.hearts=MAX_HEARTS;
-  quizItems = mix(currentStage.phrases.map(p=>({kind:'معنى الجملة',q:`ما معنى: <span class="en">${p.en}</span>`,opts:mix([p.ar,...mix(currentStage.phrases.filter(x=>x.ar!==p.ar).map(x=>x.ar)).slice(0,3)]),ans:p.ar})));
+  quizItems = mix(currentStage.phrases.map(p=>({kind:'معنى الجملة',q:`ما معنى: <span class="l2">${p.en}</span>`,opts:mix([p.ar,...mix(currentStage.phrases.filter(x=>x.ar!==p.ar).map(x=>x.ar)).slice(0,3)]),ans:p.ar})));
   quizIdx=0; quizScore=0; quizAnswered=false; saveState(); renderQuiz();
 }
 function renderQuiz(){
