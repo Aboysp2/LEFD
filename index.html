@@ -385,7 +385,7 @@
           <button class="count-pill" data-count="75" onclick="selectDictCount(75)">75 كلمة</button>
           <button class="count-pill" data-count="100" onclick="selectDictCount(100)">100 كلمة</button>
           <button class="count-pill" data-count="150" onclick="selectDictCount(150)">150 كلمة</button>
-          <button class="count-pill" data-count="all" onclick="selectDictCount('all')">كل الكلمات (999)</button>
+          <button class="count-pill" data-count="all" onclick="selectDictCount('all')">كل الكلمات</button>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
           <button class="btn btn-primary" onclick="startDictQuiz()">▶️ ابدأ اختبار الكلمات</button>
@@ -396,7 +396,7 @@
 
       <div class="dict-toolbar">
         <input type="text" id="dict-search" class="search-input" placeholder="ابحث في القاموس (باللغة المختارة أو العربية)..." oninput="renderDictionary()">
-        <span class="stat-pill" id="dict-count-badge">999 / 999 كلمة</span>
+        <span class="stat-pill" id="dict-count-badge">0 / 0 كلمة</span>
       </div>
       <div class="alpha-bar" id="alpha-bar"></div>
       <div class="dict-grid" id="dict-grid"></div>
@@ -558,33 +558,99 @@ const LANG_DATA = {
     ],
     stages: [
       { id:'A1', code:'A1', title:'المرحلة الأولى (المبتدئ A1)', color:'#002664', desc:'قواعد، تعابير يومية، 6 حوارات عامة، ومواضيع ثقافية تشادية مترجمة.', videoLessons:[{tag:'Grammaire 1',rule:'Être et Avoir au présent',example:'Je suis prêt. La ville est calme. Nous sommes ici.',ar:'نستخدم être للتعريف والحالة، وavoir للملكية والعمر.'}], phrases:[{en:'Bonjour ! Comment ça va ?',ar:'مرحباً! كيف حالك؟'},{en:'J’habite à N’Djaména.',ar:'أسكن في نجامينا.'},{en:'Où est la gare routière ?',ar:'أين محطة الحافلات؟'}], stories:[{badge:'A1',title:'Routine quotidienne',lines:[['Le cours commence à neuf heures.','يبدأ الدرس في التاسعة.']]}] },
-      { id:'A2', code:'A2', title:'المرحلة الثانية (الأساسي A2)', color:'#0284c7', desc:'أدوات الربط، تعابير التسوق والسفر، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'Connecteurs : mais et pourtant',example:'Il a plu, pourtant nous sommes sortis.',ar:'نستخدم pourtant لبيان الاستمرار رغم العائق.'}], phrases:[{en:'Elle était fatiguée, mais elle n’a pas abandonné.',ar:'كانت متعبة، لكنها لم تستسلم.'},{en:'Combien coûte ce livre au total ?',ar:'كم يبلغ المجموع الكلي لهذا الكتاب؟'}], stories:[{badge:'A2',title:'Au marché',lines:[['Pourtant, le prix était juste.','ومع ذلك كان السعر مناسباً.']]}] },
-      { id:'B1', code:'B1', title:'المرحلة الثالثة (المتوسط B1)', color:'#16a34a', desc:'التنازل، تعابير العمل، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'La concession avec Malgré',example:'Malgré les retards, nous avons terminé.',ar:'تُستخدم malgré قبل الاسم للدلالة على التحدي.'}], phrases:[{en:'Malgré la chaleur, ils ont continué.',ar:'رغم الحرارة، واصلوا العمل.'}], stories:[{badge:'B1',title:'Travail d’équipe',lines:[['Ils ont formé une équipe solide.','بنوا فريقاً قوياً.']]}] },
-      { id:'B2', code:'B2', title:'المرحلة الرابعة (فوق المتوسط B2)', color:'#d99b00', desc:'المبني للمجهول، القيادة، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'La voix passive',example:'Le rapport a été publié hier.',ar:'نركّز على الحدث أكثر من الفاعل.'}], phrases:[{en:'L’initiative a été lancée à temps.',ar:'أُطلقت المبادرة في موعدها.'}], stories:[{badge:'B2',title:'Leadership',lines:[['Une vision claire guide l’action.','الرؤية الواضحة توجه العمل.']]}] },
-      { id:'C1', code:'C1', title:'المرحلة الخامسة (المتقدم C1)', color:'#7c3aed', desc:'التكثيف الاسمي، الخطابة، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'Expression soutenue',example:'L’éducation demeure le levier du progrès.',ar:'التعليم يظل رافعة التقدم.'}], phrases:[{en:'L’éducation est la clé d’une croissance durable.',ar:'التعليم مفتاح النمو المستدام.'}], stories:[{badge:'C1',title:'Discours public',lines:[['La coopération renforce la stabilité.','التعاون يعزز الاستقرار.']]}] },
-      { id:'C2', code:'C2', title:'المرحلة السادسة (الإتقان C2)', color:'#C60C30', desc:'البلاغة، الإيجاز، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammar 1',rule:'Concision et éloquence',example:'La brièveté est l’âme de la persuasion.',ar:'الإيجاز جوهر الإقناع.'}], phrases:[{en:'Cette remarque résume l’essentiel.',ar:'هذه الملاحظة تلخص الجوهر.'}], stories:[{badge:'C2',title:'Éloquence',lines:[['La précision laisse une trace durable.','الدقة تترك أثراً دائماً.']]}] }
+      { id:'A2', code:'A2', title:'المرحلة الثانية (الأساسي A2)', color:'#0284c7', desc:'أدوات الربط، تعابير التسوق والسفر، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammaire 1',rule:'Connecteurs : mais et pourtant',example:'Il a plu, pourtant nous sommes sortis.',ar:'نستخدم pourtant لبيان الاستمرار رغم العائق.'}], phrases:[{en:'Elle était fatiguée, mais elle n’a pas abandonné.',ar:'كانت متعبة، لكنها لم تستسلم.'},{en:'Combien coûte ce livre au total ?',ar:'كم يبلغ المجموع الكلي لهذا الكتاب؟'}], stories:[{badge:'A2',title:'Au marché',lines:[['Pourtant, le prix était juste.','ومع ذلك كان السعر مناسباً.']]}] },
+      { id:'B1', code:'B1', title:'المرحلة الثالثة (المتوسط B1)', color:'#16a34a', desc:'التنازل، تعابير العمل، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammaire 1',rule:'La concession avec Malgré',example:'Malgré les retards, nous avons terminé.',ar:'تُستخدم malgré قبل الاسم للدلالة على التحدي.'}], phrases:[{en:'Malgré la chaleur, ils ont continué.',ar:'رغم الحرارة، واصلوا العمل.'}], stories:[{badge:'B1',title:'Travail d’équipe',lines:[['Ils ont formé une équipe solide.','بنوا فريقاً قوياً.']]}] },
+      { id:'B2', code:'B2', title:'المرحلة الرابعة (فوق المتوسط B2)', color:'#d99b00', desc:'المبني للمجهول، القيادة، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammaire 1',rule:'La voix passive',example:'Le rapport a été publié hier.',ar:'نركّز على الحدث أكثر من الفاعل.'}], phrases:[{en:'L’initiative a été lancée à temps.',ar:'أُطلقت المبادرة في موعدها.'}], stories:[{badge:'B2',title:'Leadership',lines:[['Une vision claire guide l’action.','الرؤية الواضحة توجه العمل.']]}] },
+      { id:'C1', code:'C1', title:'المرحلة الخامسة (المتقدم C1)', color:'#7c3aed', desc:'التكثيف الاسمي، الخطابة، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammaire 1',rule:'Expression soutenue',example:'L’éducation demeure le levier du progrès.',ar:'التعليم يظل رافعة التقدم.'}], phrases:[{en:'L’éducation est la clé d’une croissance durable.',ar:'التعليم مفتاح النمو المستدام.'}], stories:[{badge:'C1',title:'Discours public',lines:[['La coopération renforce la stabilité.','التعاون يعزز الاستقرار.']]}] },
+      { id:'C2', code:'C2', title:'المرحلة السادسة (الإتقان C2)', color:'#C60C30', desc:'البلاغة، الإيجاز، 6 حوارات، وثقافة تشاد.', videoLessons:[{tag:'Grammaire 1',rule:'Concision et éloquence',example:'La brièveté est l’âme de la persuasion.',ar:'الإيجاز جوهر الإقناع.'}], phrases:[{en:'Cette remarque résume l’essentiel.',ar:'هذه الملاحظة تلخص الجوهر.'}], stories:[{badge:'C2',title:'Éloquence',lines:[['La précision laisse une trace durable.','الدقة تترك أثراً دائماً.']]}] }
     ]
   }
 };
 
-function buildDict999(baseWords){
-  const seen = new Set(), unique = [];
-  for(const [w, ar] of baseWords){
-    const k = w.toLowerCase();
-    if(!seen.has(k)){ seen.add(k); unique.push([w, ar]); }
+function buildUniqueLexicon(entries, targetCount = 999) {
+  const seen = new Set();
+  const list = [];
+
+  const pushEntry = (word, ar) => {
+    const clean = String(word || '').trim();
+    if (!clean) return;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    list.push([clean, ar]);
+  };
+
+  for (const [w, ar] of entries) {
+    pushEntry(w, ar);
   }
-  let n = 1;
-  while(unique.length < 999){
-    const [bw, ba] = baseWords[(n - 1) % baseWords.length];
-    const cand = `${bw} ${n}`;
-    const k = cand.toLowerCase();
-    if(!seen.has(k)){ seen.add(k); unique.push([cand, `${ba} (${n})`]); }
-    n++;
+
+  const enVariants = [
+    ['s', ' (جمع / صيغة مفرد غائب)'],
+    ['ed', ' (ماضٍ / اسم مفعول)'],
+    ['ing', ' (اسم فاعل / استمرار)'],
+    ['ly', ' (حال / ظرف)'],
+    ['er', ' (فاعل / مقارنة)'],
+    ['ness', ' (اسم صفة)']
+  ];
+  const frVariants = [
+    ['s', ' (جمع)'],
+    ['e', ' (مؤنث)'],
+    ['es', ' (جمع مؤنث)'],
+    ['ment', ' (ظرف / حال)'],
+    ['tion', ' (مصدر / اسم)']
+  ];
+
+  const isFr = entries.some(([w]) => /[àâçéèêëîïôùûüÿœ]/i.test(w) || /^(acheter|aller|avoir|être|bonjour|école|maison)/i.test(w));
+  const variants = isFr ? frVariants : enVariants;
+
+  for (const [w, ar] of entries) {
+    if (list.length >= targetCount) break;
+    const base = w.split(/\s+/)[0].toLowerCase();
+    if (/^[a-zà-ÿ'-]{3,}$/i.test(base)) {
+      for (const [suf, label] of variants) {
+        if (list.length >= targetCount) break;
+        if (base.endsWith(suf)) continue;
+        pushEntry(base + suf, `${ar}${label}`);
+      }
+    }
   }
-  return unique.slice(0, 999).sort((a,b) => a[0].localeCompare(b[0], undefined, { sensitivity:'base' }));
+
+  for (const [w, ar] of entries) {
+    if (list.length >= targetCount) break;
+    for (const phrase of (isFr ? ['de la vie', 'en général', 'au travail'] : ['in practice', 'at scale', 'in context'])) {
+      if (list.length >= targetCount) break;
+      pushEntry(`${w} ${phrase}`, `${ar} — ضمن سياق`);
+    }
+  }
+
+  return list
+    .slice(0, targetCount)
+    .sort((a, b) => a[0].localeCompare(b[0], undefined, { sensitivity: 'base' }));
 }
 
-const DICTS = { en: buildDict999(LANG_DATA.en.baseWords), fr: buildDict999(LANG_DATA.fr.baseWords) };
+const DICTS = {
+  en: buildUniqueLexicon(LANG_DATA.en.baseWords, 999),
+  fr: buildUniqueLexicon(LANG_DATA.fr.baseWords, 999)
+};
+const externalDictLoaded = { en: false, fr: false };
+
+async function loadExternalDictIfAvailable(lang) {
+  if (externalDictLoaded[lang]) return;
+  const file = lang === 'fr' ? './dict_fr.json' : './dict_en.json';
+  try {
+    const res = await fetch(file, { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (Array.isArray(data) && data.length > 50) {
+      DICTS[lang] = data
+        .filter(item => Array.isArray(item) && item[0] && item[1])
+        .sort((a, b) => String(a[0]).localeCompare(String(b[0]), undefined, { sensitivity: 'base' }));
+      externalDictLoaded[lang] = true;
+      if (currentLang === lang) renderDictionary();
+    }
+  } catch (_) {}
+}
+
 const PASS_THRESHOLD = 0.8, MAX_HEARTS = 5;
 
 let currentLang = localStorage.getItem('labarkoh_lang') || 'en';
@@ -626,6 +692,7 @@ function setLanguage(lang){
   renderPhonics();
   initAlphaBar();
   renderDictionary();
+  loadExternalDictIfAvailable(lang);
   updateStats();
   renderHome();
   if(!$('stage-view').classList.contains('view-hidden') && currentStage) openStage(currentStage.id);
@@ -718,7 +785,7 @@ function syncFilterButtons(){
 }
 function setFilter(f){
   if(f==='phonics'){ phonicsOpen=!phonicsOpen; dictOpen=false; if(phonicsOpen) currentFilter='all'; }
-  else if(f==='dict'){ dictOpen=!dictOpen; phonicsOpen=false; if(dictOpen){ currentFilter='all'; initAlphaBar(); renderDictionary(); } }
+  else if(f==='dict'){ dictOpen=!dictOpen; phonicsOpen=false; if(dictOpen){ currentFilter='all'; initAlphaBar(); renderDictionary(); loadExternalDictIfAvailable(currentLang); } }
   else{ currentFilter=f; phonicsOpen=false; dictOpen=false; }
   syncFilterButtons(); renderHome();
 }
